@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixVerse Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">PixVerse</div>
+        <nav class="nav">
+          <button class="nav-item active">Home</button>
+          <button class="nav-item">Video</button>
+          <button class="nav-item">Image <span class="badge">New</span></button>
+          <button class="nav-item">Agent</button>
+          <button class="nav-item">Template</button>
+          <button class="nav-item more">More</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="small">Asset</button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar-left">Explore</div>
+          <div class="topbar-right">
+            <button class="top-btn">API Platform</button>
+            <button class="top-btn">Earn Credits</button>
+            <div class="profile">Basic</div>
+          </div>
+        </header>
+
+        <!-- Hero + Side Cards -->
+        <section class="content-grid">
+          <div class="hero">
+            <div class="hero-banner">
+              <div class="hero-title">Preview Mode LIVE</div>
+              <div class="hero-sub">Stop wasting credits on 1080P!</div>
+            </div>
+            <div class="hero-row">
+              <div class="thumb large">
+                <img src="{{ url_for('static', filename='gt1.jpg') }}" alt="banner">
+              </div>
+            </div>
+          </div>
+
+          <aside class="right-column">
+            <div class="card">Banner 1 <img src="{{ url_for('static', filename='gt2.jpg') }}" alt="tile one"></div>
+            <div class="card">Banner 2 <img src="{{ url_for('static', filename='gt3.jpg') }}" alt="tile two"></div>
+            <div class="card">Banner 3 <img src="{{ url_for('static', filename='gt4.jpg') }}" alt="tile three"></div>
+          </aside>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-grid">
+          <div class="grid-item"><img src="{{ url_for('static', filename='gt1.jpg') }}" alt="preview 1"></div>
+          <div class="grid-item"><img src="{{ url_for('static', filename='gt2.jpg') }}" alt="preview 2"></div>
+          <div class="grid-item"><img src="{{ url_for('static', filename='gt3.jpg') }}" alt="preview 3"></div>
+          <div class="grid-item"><img src="{{ url_for('static', filename='gt4.jpg') }}" alt="preview 4"></div>
+        </section>
+      </div>
+
+      <!-- Bottom prompt panel -->
+      <div class="prompt-panel">
+        <div class="panel-left">
+          <textarea id="prompt" placeholder="Describe the content you want to create"></textarea>
+        </div>
+        <div class="panel-right">
+          <div class="panel-controls">
+            <label class="small">Panel</label>
+            <label class="small">5s</label>
+            <label class="small">360P</label>
+            <label class="small">16:9</label>
+            <label class="small">Auto Sound</label>
+            <label class="small">Style</label>
+          </div>
+          <div class="panel-actions">
+            <button id="generate" class="create">Create <span class="cost">⚡ 20</span></button>
+            <button id="download" style="display:none">Download</button>
+          </div>
+        </div>
+        <div class="panel-status"><span id="status"></span></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Built with ❤️ and AI · © 2025</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
